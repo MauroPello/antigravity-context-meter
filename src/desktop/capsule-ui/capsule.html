@@ -330,7 +330,6 @@
     </svg>
     <span class="pill-percent" id="pill-pct">0.0%</span>
     <span class="pill-tokens" id="pill-tok">~0K</span>
-    <span class="pill-tag" id="pill-source">Desktop</span>
   </div>
 
   <!-- Expanded Detail Card -->
@@ -462,7 +461,6 @@
       // Update capsule pill
       document.getElementById('pill-pct').innerText = snap.percentage.toFixed(1) + '%';
       document.getElementById('pill-tok').innerText = `~${formatK(snap.usedTokens)}`;
-      document.getElementById('pill-source').innerText = snap.source === 'desktop' ? 'Desktop' : 'IDE';
 
       const ring = document.getElementById('ring-fill');
       ring.setAttribute('stroke-dasharray', `${snap.percentage}, 100`);

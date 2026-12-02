@@ -14,8 +14,8 @@
     NSScreen *screen = [NSScreen mainScreen];
     NSRect screenRect = screen ? [screen visibleFrame] : NSMakeRect(0, 0, 1440, 900);
 
-    // 默认常态小胶囊尺寸：精确实体尺寸 200 x 42，严禁占用屏幕任何多余像素
-    CGFloat width = 200;
+    // Collapsed mini capsule size: compact 140 x 42 to minimize screen footprint
+    CGFloat width = 140;
     CGFloat height = 42;
     CGFloat x = screenRect.origin.x + screenRect.size.width - width - 20;
     CGFloat y = screenRect.origin.y + screenRect.size.height - height - 30;
@@ -85,7 +85,7 @@
     CGFloat topY = frame.origin.y + frame.size.height;
     CGFloat rightX = frame.origin.x + frame.size.width;
 
-    CGFloat newWidth = expanded ? 360 : 200;
+    CGFloat newWidth = expanded ? 360 : 140;
     CGFloat newHeight = expanded ? 390 : 42;
 
     NSRect newFrame = NSMakeRect(rightX - newWidth, topY - newHeight, newWidth, newHeight);
