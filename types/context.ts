@@ -74,15 +74,8 @@ export interface ModelContextSpec {
   criticalThreshold: number; // 默认 0.85 (85%)
 }
 
-/** 内置主流模型规范表（对齐官方标准） */
+/** Built-in model context window specs */
 export const BUILTIN_MODEL_SPECS: ModelContextSpec[] = [
-  {
-    namePattern: /gemini.*flash/i,
-    displayName: 'Gemini Flash (1M)',
-    maxTokens: 1048576,
-    warningThreshold: 0.75,
-    criticalThreshold: 0.85,
-  },
   {
     namePattern: /gemini.*pro/i,
     displayName: 'Gemini Pro (2M)',
@@ -91,15 +84,36 @@ export const BUILTIN_MODEL_SPECS: ModelContextSpec[] = [
     criticalThreshold: 0.85,
   },
   {
+    namePattern: /gemini\s*4|orchestrator/i,
+    displayName: 'Gemini 4 (1M)',
+    maxTokens: 1048576,
+    warningThreshold: 0.75,
+    criticalThreshold: 0.85,
+  },
+  {
+    namePattern: /gemini.*flash|gemini/i,
+    displayName: 'Gemini (1M)',
+    maxTokens: 1048576,
+    warningThreshold: 0.75,
+    criticalThreshold: 0.85,
+  },
+  {
     namePattern: /claude/i,
-    displayName: 'Claude 3.5/3.7 (200K)',
+    displayName: 'Claude (200K)',
     maxTokens: 200000,
     warningThreshold: 0.75,
     criticalThreshold: 0.85,
   },
   {
-    namePattern: /gpt-4o|o1|o3/i,
-    displayName: 'OpenAI GPT-4o (128K)',
+    namePattern: /\b(o1|o3|o4)\b/i,
+    displayName: 'OpenAI Reasoning (200K)',
+    maxTokens: 200000,
+    warningThreshold: 0.75,
+    criticalThreshold: 0.85,
+  },
+  {
+    namePattern: /gpt-4o|gpt-4\.1|gpt-5/i,
+    displayName: 'OpenAI GPT (128K)',
     maxTokens: 128000,
     warningThreshold: 0.75,
     criticalThreshold: 0.85,

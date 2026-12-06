@@ -92,13 +92,6 @@ var FastTokenizer = class {
 // types/context.ts
 var BUILTIN_MODEL_SPECS = [
   {
-    namePattern: /gemini.*flash/i,
-    displayName: "Gemini Flash (1M)",
-    maxTokens: 1048576,
-    warningThreshold: 0.75,
-    criticalThreshold: 0.85
-  },
-  {
     namePattern: /gemini.*pro/i,
     displayName: "Gemini Pro (2M)",
     maxTokens: 2097152,
@@ -106,15 +99,36 @@ var BUILTIN_MODEL_SPECS = [
     criticalThreshold: 0.85
   },
   {
+    namePattern: /gemini\s*4|orchestrator/i,
+    displayName: "Gemini 4 (1M)",
+    maxTokens: 1048576,
+    warningThreshold: 0.75,
+    criticalThreshold: 0.85
+  },
+  {
+    namePattern: /gemini.*flash|gemini/i,
+    displayName: "Gemini (1M)",
+    maxTokens: 1048576,
+    warningThreshold: 0.75,
+    criticalThreshold: 0.85
+  },
+  {
     namePattern: /claude/i,
-    displayName: "Claude 3.5/3.7 (200K)",
+    displayName: "Claude (200K)",
     maxTokens: 2e5,
     warningThreshold: 0.75,
     criticalThreshold: 0.85
   },
   {
-    namePattern: /gpt-4o|o1|o3/i,
-    displayName: "OpenAI GPT-4o (128K)",
+    namePattern: /\b(o1|o3|o4)\b/i,
+    displayName: "OpenAI Reasoning (200K)",
+    maxTokens: 2e5,
+    warningThreshold: 0.75,
+    criticalThreshold: 0.85
+  },
+  {
+    namePattern: /gpt-4o|gpt-4\.1|gpt-5/i,
+    displayName: "OpenAI GPT (128K)",
     maxTokens: 128e3,
     warningThreshold: 0.75,
     criticalThreshold: 0.85
@@ -147,7 +161,10 @@ var ModelDetector = class {
     const cleanedName = modelName.trim();
     for (const spec of BUILTIN_MODEL_SPECS) {
       if (spec.namePattern.test(cleanedName)) {
-        return spec;
+        return {
+          ...spec,
+          displayName: cleanedName
+        };
       }
     }
     return {

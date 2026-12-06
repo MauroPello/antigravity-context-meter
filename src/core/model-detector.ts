@@ -15,7 +15,10 @@ export class ModelDetector {
     const cleanedName = modelName.trim();
     for (const spec of BUILTIN_MODEL_SPECS) {
       if (spec.namePattern.test(cleanedName)) {
-        return spec;
+        return {
+          ...spec,
+          displayName: cleanedName,
+        };
       }
     }
 
