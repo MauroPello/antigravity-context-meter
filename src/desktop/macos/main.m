@@ -74,8 +74,42 @@
     NSURLRequest *request = [NSURLRequest requestWithURL:url];
     [self.webView loadRequest:request];
 
-    [self.window makeKeyAndOrderFront:nil];
-    [self.window orderFrontRegardless];
+    // Show capsule only when Antigravity (or the capsule itself) is the active app
+    [[[NSWorkspace sharedWorkspace] notificationCenter] addObserver:self
+                                                           selector:@selector(handleAppActivated:)
+                                                               name:NSWorkspaceDidActivateApplicationNotification
+                                                             object:nil];
+    [self updateVisibilityForApp:[[NSWorkspace sharedWorkspace] frontmostApplication]];
+}
+
+- (BOOL)isTargetApp:(NSRunningApplication *)app {
+    if (!app) return NO;
+    if (app.processIdentifier == [[NSProcessInfo processInfo] processIdentifier]) {
+        return YES;
+    }
+    NSString *bundleId = app.bundleIdentifier ?: @"";
+    if ([bundleId isEqualToString:@"com.google.antigravity"]) {
+        return YES;
+    }
+    NSString *name = app.localizedName ?: @"";
+    return [name isEqualToString:@"Antigravity"];
+}
+
+- (void)updateVisibilityForApp:(NSRunningApplication *)app {
+    if ([self isTargetApp:app]) {
+        [self.window orderFrontRegardless];
+    } else {
+        if (self.isExpanded) {
+            [self.webView evaluateJavaScript:@"if(window.collapseFromNative) window.collapseFromNative();" completionHandler:nil];
+            [self updateExpandedState:NO];
+        }
+        [self.window orderOut:nil];
+    }
+}
+
+- (void)handleAppActivated:(NSNotification *)notification {
+    NSRunningApplication *app = notification.userInfo[NSWorkspaceApplicationKey];
+    [self updateVisibilityForApp:app];
 }
 
 // 动态调整窗口尺寸（展开 360x390 vs 收起 200x42），锚定右上角位置不变
@@ -150,6 +184,7 @@
 }
 
 - (void)dealloc {
+    [[[NSWorkspace sharedWorkspace] notificationCenter] removeObserver:self];
     if (self.globalClickMonitor) {
         [NSEvent removeMonitor:self.globalClickMonitor];
     }
